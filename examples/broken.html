@@ -1,0 +1,15 @@
+<h1>Notification Settings</h1>
+<form>
+  <label>
+    Email me about failed deploys
+    <ui-switch name="email"><ui-switch-thum></ui-switch-thum></ui-switch>
+  </label>
+  <ui-select name="digest" label="Digest">
+    <ui-select-trigger><ui-select-value></ui-select-value></ui-select-trigger>
+    <ui-select-content>
+      <ui-select-item value="daily" selected>Daily</ui-select-item>
+    </ui-select-content>
+  </ui-select>
+  <ui-dialog-title>Stray</ui-dialog-title>
+  <ui-button><button type="submit">Save Changes</button></ui-button>
+</form>

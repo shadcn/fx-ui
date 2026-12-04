@@ -1,0 +1,14 @@
+{
+  "deployments": [
+    { "name": "web-9f2k1c", "state": "READY", "tone": "good", "target": "production", "branch": "main", "message": "Fix auth redirect after sign in", "author": "mara", "duration": "48s", "age": "12m" },
+    { "name": "web-7d1m4x", "state": "ERROR", "tone": "bad", "target": "production", "branch": "main", "message": "Upgrade the image pipeline", "author": "jonas", "duration": "1m 02s", "age": "41m" },
+    { "name": "web-3h8q0p", "state": "READY", "tone": "good", "target": "preview", "branch": "feat/billing-page", "message": "Add the billing plan picker", "author": "priya", "duration": "51s", "age": "1h" },
+    { "name": "web-5t6w2n", "state": "BUILDING", "tone": "info", "target": "preview", "branch": "feat/search", "message": "Index docs for search", "author": "mara", "duration": "22s", "age": "1h" },
+    { "name": "web-1b9v7r", "state": "ERROR", "tone": "bad", "target": "preview", "branch": "feat/search", "message": "Add the search endpoint", "author": "mara", "duration": "37s", "age": "2h" },
+    { "name": "web-8c4y5j", "state": "READY", "tone": "good", "target": "production", "branch": "main", "message": "Cache the pricing page", "author": "priya", "duration": "46s", "age": "3h" },
+    { "name": "web-2k7u9e", "state": "CANCELED", "tone": "warn", "target": "preview", "branch": "fix/auth-cookie", "message": "Set the auth cookie on the apex domain", "author": "jonas", "duration": "9s", "age": "5h" },
+    { "name": "web-6n3s8a", "state": "READY", "tone": "good", "target": "preview", "branch": "fix/auth-cookie", "message": "Read the auth cookie in middleware", "author": "jonas", "duration": "44s", "age": "5h" },
+    { "name": "web-4z0d1g", "state": "ERROR", "tone": "bad", "target": "production", "branch": "main", "message": "Move env checks to build time", "author": "priya", "duration": "58s", "age": "1d" },
+    { "name": "web-0x5f6l", "state": "READY", "tone": "good", "target": "production", "branch": "main", "message": "Add the changelog page", "author": "mara", "duration": "50s", "age": "1d" }
+  ]
+}

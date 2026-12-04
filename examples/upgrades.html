@@ -1,0 +1,53 @@
+<h1>Outdated Dependencies</h1>
+<p>Six packages are behind. Pick what to upgrade.</p>
+
+<form>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Package</th><th>Installed</th><th>Latest</th><th>Change</th></tr>
+      </thead>
+      <tbody>
+        <template data-each="packages">
+          <tr>
+            <td>
+              <label>
+                <ui-checkbox name="packages" value="{{name}}" default-checked="{{safe}}"><ui-checkbox-indicator></ui-checkbox-indicator></ui-checkbox>
+                {{name}}
+              </label>
+            </td>
+            <td class="mono">{{installed}}</td>
+            <td class="mono">{{latest}}</td>
+            <td><span class="tag" data-tone="{{tone}}">{{change}}</span></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="spread">
+    <ui-select name="verify" default-value="tests">
+      <ui-select-label>After each upgrade</ui-select-label>
+      <ui-select-trigger>
+        <button type="button"><ui-select-value></ui-select-value></button>
+      </ui-select-trigger>
+      <ui-select-content>
+        <ui-select-item value="tests">Run tests</ui-select-item>
+        <ui-select-item value="build">Run tests and build</ui-select-item>
+        <ui-select-item value="none">Nothing</ui-select-item>
+      </ui-select-content>
+    </ui-select>
+
+    <label>
+      One pull request per package
+      <ui-switch name="split"><ui-switch-thumb></ui-switch-thumb></ui-switch>
+    </label>
+  </div>
+
+  <div class="spread">
+    <small>Nothing is installed until you press the button.</small>
+    <ui-button>
+      <button type="submit" name="action" value="upgrade" data-variant="solid">Upgrade Selected</button>
+    </ui-button>
+  </div>
+</form>

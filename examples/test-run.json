@@ -1,0 +1,13 @@
+{
+  "failed": [
+    { "id": "rounding", "name": "cart total rounds half cents up", "file": "src/cart/total.test.ts:41", "error": "expected 19.99 to equal 20.00\n\n  - Expected  20.00\n  + Received  19.99" },
+    { "id": "coupon", "name": "coupon applies before tax", "file": "src/cart/coupon.test.ts:18", "error": "expected 43.20 to equal 42.75\n\n  - Expected  42.75\n  + Received  43.20" },
+    { "id": "empty", "name": "empty cart shows no shipping row", "file": "src/cart/summary.test.ts:77", "error": "expected element not to be in the document: [data-row=\"shipping\"]" }
+  ],
+  "slow": [
+    { "name": "checkout completes with a saved card", "time": "4.1s" },
+    { "name": "search returns results for a long query", "time": "2.8s" },
+    { "name": "image upload shows progress", "time": "2.2s" },
+    { "name": "cart restores after sign in", "time": "1.9s" }
+  ]
+}

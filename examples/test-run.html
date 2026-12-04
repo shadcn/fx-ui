@@ -1,0 +1,58 @@
+<h1>Test Run</h1>
+<p>Branch <code>fix-checkout-totals</code>, 412 tests in 38 seconds. Three failed, all in the cart.</p>
+
+<div class="grid">
+  <div class="card stat"><strong>409</strong><span>Passed</span></div>
+  <div class="card stat"><strong>3</strong><span>Failed</span></div>
+  <div class="card stat"><strong>38s</strong><span>Duration</span></div>
+  <div class="card">
+    <ui-meter value="87" aria-label="Line coverage">
+      <div class="spread"><ui-meter-label>Coverage</ui-meter-label><ui-meter-value></ui-meter-value></div>
+      <ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track>
+    </ui-meter>
+  </div>
+</div>
+
+<ui-tabs default-value="failed">
+  <ui-tabs-list aria-label="Results">
+    <ui-tabs-tab value="failed"><button type="button">Failed</button></ui-tabs-tab>
+    <ui-tabs-tab value="slow"><button type="button">Slowest</button></ui-tabs-tab>
+  </ui-tabs-list>
+
+  <ui-tabs-panel value="failed">
+    <ui-accordion default-value="rounding" multiple>
+      <template data-each="failed">
+        <ui-accordion-item value="{{id}}">
+          <ui-accordion-header>
+            <h3><ui-accordion-trigger><button type="button">{{name}}</button></ui-accordion-trigger></h3>
+          </ui-accordion-header>
+          <ui-accordion-panel>
+            <div class="stack">
+              <small class="mono">{{file}}</small>
+              <pre>{{error}}</pre>
+            </div>
+          </ui-accordion-panel>
+        </ui-accordion-item>
+      </template>
+    </ui-accordion>
+  </ui-tabs-panel>
+
+  <ui-tabs-panel value="slow">
+    <table>
+      <thead><tr><th>Test</th><th class="num">Time</th></tr></thead>
+      <tbody>
+        <template data-each="slow">
+          <tr><td>{{name}}</td><td class="num mono">{{time}}</td></tr>
+        </template>
+      </tbody>
+    </table>
+  </ui-tabs-panel>
+</ui-tabs>
+
+<form class="spread">
+  <small>I can fix the three failures and run the cart tests again.</small>
+  <div class="row">
+    <ui-button><button type="submit" name="action" value="skip">Leave Them</button></ui-button>
+    <ui-button><button type="submit" name="action" value="fix" data-variant="solid">Fix the Failures</button></ui-button>
+  </div>
+</form>

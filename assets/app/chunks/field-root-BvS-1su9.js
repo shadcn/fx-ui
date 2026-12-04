@@ -1,0 +1,1 @@
+var e=/* @__PURE__ */ new WeakSet;function t(t){return e.add(t),()=>e.delete(t)}function n(t){let n=t.closest(`[data-slot="field"]`);for(let r=t;r&&r!==n;r=r.parentElement)if(e.has(r))return r;return n}export{t as n,n as t};

@@ -1,0 +1,23 @@
+{
+  "name": "fx-ui",
+  "version": "0.0.1",
+  "description": "Create HTML artifacts with UI SDK from fx, and keep prompting to drive the UI.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "fx-ui": "bin/ui.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@ui-sdk/web": "^0.1.0-beta.24",
+    "playwright": "^1.63.0",
+    "rolldown": "^1.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

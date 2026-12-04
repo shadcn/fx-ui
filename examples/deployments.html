@@ -1,0 +1,65 @@
+<h1>Deployments</h1>
+<p>The last ten deployments of this project. Filter them, or ask your agent to.</p>
+
+<div class="row">
+  <ui-segmented-control data-filter="target" default-value="all" aria-label="Environment">
+    <ui-segmented-control-indicator></ui-segmented-control-indicator>
+    <ui-segmented-control-item value="all">All</ui-segmented-control-item>
+    <ui-segmented-control-item value="production">Production</ui-segmented-control-item>
+    <ui-segmented-control-item value="preview">Preview</ui-segmented-control-item>
+  </ui-segmented-control>
+
+  <ui-select data-filter="state" default-value="all">
+    <ui-select-label>Status</ui-select-label>
+    <ui-select-trigger><button><ui-select-value></ui-select-value></button></ui-select-trigger>
+    <ui-select-content>
+      <ui-select-item value="all">Any Status</ui-select-item>
+      <ui-select-item value="READY">Ready</ui-select-item>
+      <ui-select-item value="ERROR">Error</ui-select-item>
+      <ui-select-item value="BUILDING">Building</ui-select-item>
+      <ui-select-item value="CANCELED">Canceled</ui-select-item>
+    </ui-select-content>
+  </ui-select>
+
+  <ui-select data-filter="branch" default-value="all">
+    <ui-select-label>Branch</ui-select-label>
+    <ui-select-trigger><button><ui-select-value></ui-select-value></button></ui-select-trigger>
+    <ui-select-content>
+      <ui-select-item value="all">Any Branch</ui-select-item>
+      <ui-select-item value="main">main</ui-select-item>
+      <ui-select-item value="feat/billing-page">feat/billing-page</ui-select-item>
+      <ui-select-item value="feat/search">feat/search</ui-select-item>
+      <ui-select-item value="fix/auth-cookie">fix/auth-cookie</ui-select-item>
+    </ui-select-content>
+  </ui-select>
+
+  <ui-field>
+    <ui-field-label>Search</ui-field-label>
+    <ui-input data-search><input type="search" placeholder="Commit, author or name"></ui-input>
+  </ui-field>
+</div>
+
+<small><span data-count>10</span> deployments match</small>
+
+<div class="scroll">
+  <table>
+    <thead>
+      <tr><th>Deployment</th><th>Status</th><th>Environment</th><th>Branch</th><th>Commit</th><th>Author</th><th class="num">Duration</th><th class="num">Age</th></tr>
+    </thead>
+    <tbody>
+      <template data-each="deployments">
+        <tr data-row data-state="{{state}}" data-target="{{target}}" data-branch="{{branch}}">
+          <td class="mono">{{name}}</td>
+          <td><span class="tag" data-tone="{{tone}}">{{state}}</span></td>
+          <td>{{target}}</td>
+          <td class="mono">{{branch}}</td>
+          <td>{{message}}</td>
+          <td>{{author}}</td>
+          <td class="num">{{duration}}</td>
+          <td class="num">{{age}}</td>
+        </tr>
+      </template>
+    </tbody>
+  </table>
+</div>
+<p data-empty hidden class="muted">No deployments match these filters.</p>
